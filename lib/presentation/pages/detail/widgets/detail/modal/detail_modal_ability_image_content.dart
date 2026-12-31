@@ -1,27 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
-import 'package:lol_app/app/utils/env.dart';
+import 'package:lol_app/presentation/widgets/network_image_view.dart';
 
-class ImageAbilitieContent extends StatelessWidget {
-  const ImageAbilitieContent({
-    super.key,
-    required this.id,
-  });
+class AbilityImage extends StatelessWidget {
+  const AbilityImage({super.key, required this.imageUrl});
 
-  final String? id;
+  static const double size = 60;
+
+  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      width: 60,
-      decoration: BoxDecoration(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: ColoredBox(
         color: ColorsApp.primaryColor,
-        borderRadius: BorderRadius.circular(10),
-        image: DecorationImage(
-          image: NetworkImage(
-            "${Environment.skillsApi}${id!}.png",
-          ),
+        child: NetworkImageView(
+          imageUrl: imageUrl,
+          placeholderScale: 8,
+          width: size,
+          height: size,
         ),
       ),
     );

@@ -1,29 +1,35 @@
 import 'package:go_router/go_router.dart';
-import 'package:lol_app/presentation/pages/404/404_page.dart';
 import 'package:lol_app/presentation/pages/detail/detail_page.dart';
 import 'package:lol_app/presentation/pages/home/home_page.dart';
+import 'package:lol_app/presentation/pages/not_found/not_found_page.dart';
 import 'package:lol_app/presentation/pages/splash/splash_page.dart';
 
-final GoRouter router = GoRouter(
-  initialLocation: '/splash',
-  errorBuilder: (context, state) => const Page404(),
+abstract final class AppRoutes {
+  static const String splash = '/splash';
+  static const String home = '/home-page';
+  static const String detail = '/detail-page';
+
+  static String detailOf(String championId) =>
+      Uri(path: detail, queryParameters: {'id': championId}).toString();
+}
+
+GoRouter createRouter({String initialLocation = AppRoutes.splash}) => GoRouter(
+  initialLocation: initialLocation,
+  errorBuilder: (context, state) => const NotFoundPage(),
   routes: [
     GoRoute(
-      path: '/splash',
-      name: '/splash',
+      path: AppRoutes.splash,
       builder: (context, state) => const SplashPage(),
     ),
     GoRoute(
-      path: '/home-page',
-      name: '/home-page',
+      path: AppRoutes.home,
       builder: (context, state) => const HomePage(),
     ),
     GoRoute(
-      path: '/detail-page',
-      name: '/detail-page',
-      builder: (context, state) {
-        return const DetailPage();
-      },
+      path: AppRoutes.detail,
+      builder:
+          (context, state) =>
+              DetailPage(championId: state.uri.queryParameters['id'] ?? ''),
     ),
   ],
 );

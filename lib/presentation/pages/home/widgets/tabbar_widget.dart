@@ -4,7 +4,7 @@ import 'package:lol_app/app/utils/font_app.dart';
 
 class TabBarWidget extends StatelessWidget {
   const TabBarWidget({super.key, required this.tabs});
-  final List tabs;
+  final List<String> tabs;
   @override
   Widget build(BuildContext context) {
     return TabBar(
@@ -14,20 +14,15 @@ class TabBarWidget extends StatelessWidget {
       labelColor: ColorsApp.secondaryColor,
       indicatorSize: TabBarIndicatorSize.label,
       unselectedLabelColor: Colors.white,
-      unselectedLabelStyle: TextStyle(
+      unselectedLabelStyle: const TextStyle(
         fontSize: 15,
         fontFamily: FontFamilyApp.medium,
       ),
-      labelStyle: TextStyle(
+      labelStyle: const TextStyle(
         fontSize: 15,
         fontFamily: FontFamilyApp.medium,
       ),
-      tabs: List.generate(
-        tabs.length,
-        (index) => Tab(
-          text: tabs[index],
-        ),
-      ),
+      tabs: List.generate(tabs.length, (index) => Tab(text: tabs[index])),
     );
   }
 }

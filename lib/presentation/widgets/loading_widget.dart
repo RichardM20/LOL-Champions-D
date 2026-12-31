@@ -9,10 +9,7 @@ class LoadingWidget extends StatelessWidget {
       body: SizedBox(
         height: double.infinity,
         width: double.infinity,
-        child: Image.asset(
-          'assets/img/lol-loading.gif',
-          fit: BoxFit.contain,
-        ),
+        child: Image.asset('assets/img/lol-loading.gif', fit: BoxFit.contain),
       ),
     );
   }

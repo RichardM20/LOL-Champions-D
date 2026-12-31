@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
 
-String diff(int v) {
-  if (v <= 4) return "Easy";
-  if (v <= 7) return "Moderate";
-  return "Hard";
-}
+/// Difficulty levels shown to the user, from the 0 to 10 rating.
+enum Difficulty {
+  easy('Easy', 1, ColorsApp.secondaryColor),
+  moderate('Moderate', 2, Colors.amber),
+  hard('Hard', 3, Colors.red);
 
-Color diffColor(int v, int index) {
-  if (v <= 4 && index < 1) {
-    return ColorsApp.secondaryColor;
-  } else if (v <= 7 && index <= 1) {
-    return Colors.amber;
-  } else if (v >= 8 && index <= 2) {
-    return Colors.red;
+  const Difficulty(this.label, this.bars, this.color);
+
+  factory Difficulty.fromRating(int rating) {
+    if (rating <= 4) return easy;
+    if (rating <= 7) return moderate;
+    return hard;
   }
-  return ColorsApp.secondaryColorDark;
+
+  final String label;
+
+  /// How many of the three bars are lit.
+  final int bars;
+  final Color color;
+
+  Color colorOfBar(int index) =>
+      index < bars ? color : ColorsApp.secondaryColorDark;
 }

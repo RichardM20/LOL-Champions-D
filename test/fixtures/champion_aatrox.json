@@ -1,0 +1,240 @@
+{
+ "type": "champion",
+ "format": "standAloneComplex",
+ "version": "16.1.1",
+ "data": {
+  "Aatrox": {
+   "id": "Aatrox",
+   "key": "266",
+   "name": "Aatrox",
+   "title": "the Darkin Blade",
+   "image": {
+    "full": "Aatrox.png",
+    "sprite": "champion0.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "skins": [
+    {
+     "id": "266000",
+     "num": 0,
+     "name": "default",
+     "chromas": false
+    },
+    {
+     "id": "266001",
+     "num": 1,
+     "name": "Justicar Aatrox",
+     "chromas": false
+    },
+    {
+     "id": "266002",
+     "num": 2,
+     "name": "Mecha Aatrox",
+     "chromas": false
+    },
+    {
+     "id": "266003",
+     "num": 3,
+     "name": "Sea Hunter Aatrox",
+     "chromas": false
+    },
+    {
+     "id": "266007",
+     "num": 7,
+     "name": "Blood Moon Aatrox",
+     "chromas": false
+    }
+   ],
+   "lore": "Once honored defenders of Shurima against the Void, Aatrox and his brethren would eventually become an even greater threat to Runeterra, and were defeated only by cunning mortal sorcery.",
+   "blurb": "...",
+   "allytips": [],
+   "enemytips": [],
+   "tags": [
+    "Fighter"
+   ],
+   "partype": "Blood Well",
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "stats": {
+    "hp": 650,
+    "armor": 38
+   },
+   "spells": [
+    {
+     "id": "AatroxQ",
+     "name": "The Darkin Blade",
+     "description": "Aatrox slams his greatsword down.<br>Each swing hits an area.",
+     "tooltip": "Deals <physicalDamage>{{ qdamage }} physical damage</physicalDamage>.<br /><br />Can be <recast>Recast</recast> twice.",
+     "maxrank": 5,
+     "cooldown": [
+      14,
+      12,
+      10,
+      8.5,
+      6
+     ],
+     "cooldownBurn": "14/12/10/8.5/6",
+     "cost": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "range": [
+      25000,
+      25000,
+      25000,
+      25000,
+      25000
+     ],
+     "image": {
+      "full": "AatroxQ.png",
+      "sprite": "spell0.png",
+      "group": "spell",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "id": "AatroxW",
+     "name": "Infernal Chains",
+     "description": "Aatrox slams his greatsword down.<br>Each swing hits an area.",
+     "tooltip": "Deals <physicalDamage>{{ qdamage }} physical damage</physicalDamage>.<br /><br />Can be <recast>Recast</recast> twice.",
+     "maxrank": 5,
+     "cooldown": [
+      14,
+      12,
+      10,
+      8.5,
+      6
+     ],
+     "cooldownBurn": "14/12/10/8.5/6",
+     "cost": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "range": [
+      25000,
+      25000,
+      25000,
+      25000,
+      25000
+     ],
+     "image": {
+      "full": "AatroxW.png",
+      "sprite": "spell0.png",
+      "group": "spell",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "id": "AatroxE",
+     "name": "Umbral Dash",
+     "description": "Aatrox slams his greatsword down.<br>Each swing hits an area.",
+     "tooltip": "Deals <physicalDamage>{{ qdamage }} physical damage</physicalDamage>.<br /><br />Can be <recast>Recast</recast> twice.",
+     "maxrank": 5,
+     "cooldown": [
+      14,
+      12,
+      10,
+      8.5,
+      6
+     ],
+     "cooldownBurn": "14/12/10/8.5/6",
+     "cost": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "range": [
+      25000,
+      25000,
+      25000,
+      25000,
+      25000
+     ],
+     "image": {
+      "full": "AatroxE.png",
+      "sprite": "spell0.png",
+      "group": "spell",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "id": "AatroxR",
+     "name": "World Ender",
+     "description": "Aatrox slams his greatsword down.<br>Each swing hits an area.",
+     "tooltip": "Deals <physicalDamage>{{ qdamage }} physical damage</physicalDamage>.<br /><br />Can be <recast>Recast</recast> twice.",
+     "maxrank": 5,
+     "cooldown": [
+      14,
+      12,
+      10,
+      8.5,
+      6
+     ],
+     "cooldownBurn": "14/12/10/8.5/6",
+     "cost": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ],
+     "range": [
+      25000,
+      25000,
+      25000,
+      25000,
+      25000
+     ],
+     "image": {
+      "full": "AatroxR.png",
+      "sprite": "spell0.png",
+      "group": "spell",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     }
+    }
+   ],
+   "passive": {
+    "name": "Deathbringer Stance",
+    "description": "...",
+    "image": {
+     "full": "Aatrox_Passive.png",
+     "sprite": "passive0.png",
+     "group": "passive",
+     "x": 0,
+     "y": 0,
+     "w": 48,
+     "h": 48
+    }
+   },
+   "recommended": []
+  }
+ }
+}

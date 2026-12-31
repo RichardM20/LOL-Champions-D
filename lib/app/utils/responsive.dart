@@ -1,6 +1,6 @@
-import 'package:lol_app/domain/models/breakpoint.dart';
+import 'package:lol_app/app/utils/breakpoint.dart';
 
-class ResponsiveUtils {
+abstract final class ResponsiveUtils {
   static const List<BreakpointConfig> breakpointsSlider = [
     BreakpointConfig(
       minWidth: 1400,
@@ -47,8 +47,6 @@ class ResponsiveUtils {
   ];
 
   static BreakpointConfig getConfig(double width) {
-    return breakpointsSlider.firstWhere(
-      (config) => width >= config.minWidth,
-    );
+    return breakpointsSlider.firstWhere((config) => width >= config.minWidth);
   }
 }

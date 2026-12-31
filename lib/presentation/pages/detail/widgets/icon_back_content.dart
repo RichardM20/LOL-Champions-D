@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lol_app/presentation/widgets/tween_aniamtion.dart';
+import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
 class IconBackContent extends StatelessWidget {
-  const IconBackContent({
-    super.key,
-  });
+  const IconBackContent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +18,7 @@ class IconBackContent extends StatelessWidget {
             onPressed: () {
               GoRouter.of(context).pop();
             },
-            icon: Icon(
-              Icons.arrow_back_ios,
-            ),
+            icon: const Icon(Icons.arrow_back_ios),
           ),
         ),
       ),
