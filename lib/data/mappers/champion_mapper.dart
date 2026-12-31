@@ -30,7 +30,9 @@ abstract final class ChampionMapper {
           _spell(spell as Json, version),
       ],
       skins: [
-        for (final skin in _list(champion['skins'])) _skin(skin as Json, id),
+        // Color variants come with a parent skin and have no image of their own.
+        for (final skin in _list(champion['skins']).cast<Json>())
+          if (skin['parentSkin'] == null) _skin(skin, id),
       ],
     );
   }

@@ -47,6 +47,13 @@
      "num": 7,
      "name": "Blood Moon Aatrox",
      "chromas": false
+    },
+    {
+     "id": "266012",
+     "num": 12,
+     "name": "Blood Moon Aatrox (Ruby)",
+     "chromas": false,
+     "parentSkin": 7
     }
    ],
    "lore": "Once honored defenders of Shurima against the Void, Aatrox and his brethren would eventually become an even greater threat to Runeterra, and were defeated only by cunning mortal sorcery.",

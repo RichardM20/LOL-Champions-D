@@ -51,6 +51,13 @@ void main() {
       expect(champion.tags, [ChampionTag.tank]);
     });
 
+    test('uses the spelling of the Fiddlesticks images', () {
+      expect(
+        DataDragonConfig.splashImage('Fiddlesticks', skin: 27),
+        endsWith('/FiddleSticks_27.jpg'),
+      );
+    });
+
     test('looks up the version once and only uses https', () async {
       final requests = <Uri>[];
       final repository = repositoryWith(dataDragonClient(requests: requests));
@@ -87,6 +94,8 @@ void main() {
 
       final champion = (result as DataSuccess<ChampionDetail>).data;
       expect(champion.info.attack, 8);
+      // The color variant in the fixture is left out.
+      expect(champion.skins, hasLength(5));
       expect(champion.skins.last.imageUrl, endsWith('/Aatrox_7.jpg'));
       final spell = champion.spells.first;
       expect(spell.cooldown, [14, 12, 10, 8.5, 6]);

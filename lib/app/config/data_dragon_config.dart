@@ -17,8 +17,14 @@ abstract final class DataDragonConfig {
     '${Uri.encodeComponent(id)}.json',
   );
 
-  static String splashImage(String championId, {int skin = 0}) =>
-      '$baseUrl/cdn/img/champion/splash/${championId}_$skin.jpg';
+  static String splashImage(String championId, {int skin = 0}) {
+    final name = _splashNames[championId] ?? championId;
+    return '$baseUrl/cdn/img/champion/splash/${name}_$skin.jpg';
+  }
+
+  /// Champions whose splash images are not published under their own id. The
+  /// newest Fiddlesticks skins only exist with this other spelling.
+  static const _splashNames = {'Fiddlesticks': 'FiddleSticks'};
 
   static String spellImage(String version, String fileName) =>
       '$baseUrl/cdn/$version/img/spell/$fileName';
