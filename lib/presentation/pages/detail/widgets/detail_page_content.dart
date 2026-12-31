@@ -1,41 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:lol_app/domain/models/champion_detail.dart';
 
-import 'detail/detail_abiliti_section_content.dart';
+import 'detail/detail_abilities_section_content.dart';
 import 'detail/detail_about_section_content.dart';
-import 'detail/detail_stadistic_section_content.dart';
+import 'detail/detail_statistics_section_content.dart';
 import 'detail/detail_top_content.dart';
 import 'skins_section/detail_skin_section_content.dart';
 
-class DetailPageContent extends StatefulWidget {
-  const DetailPageContent({super.key});
+class DetailPageContent extends StatelessWidget {
+  const DetailPageContent({super.key, required this.champion});
 
-  @override
-  State<DetailPageContent> createState() => _DetailPageContentState();
-}
+  final ChampionDetail champion;
 
-class _DetailPageContentState extends State<DetailPageContent> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: Colors.black,
       body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
-            DetailTopContent(),
+            DetailTopContent(champion: champion),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 35, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DetailAbilitiContent(),
-                  Divider(height: 50),
-                  StatisticsChampionContent(),
-                  Divider(height: 50),
-                  DetailAbountContent(),
-                  Divider(height: 50),
-                  DetailSkinSection(),
-                  SizedBox(height: 20),
+                  DetailAbilitiesContent(spells: champion.spells),
+                  const Divider(height: 50),
+                  StatisticsChampionContent(info: champion.info),
+                  const Divider(height: 50),
+                  DetailAboutContent(lore: champion.lore),
+                  const Divider(height: 50),
+                  DetailSkinSection(skins: champion.skins),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),

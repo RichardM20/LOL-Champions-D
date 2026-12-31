@@ -1,33 +1,70 @@
 # LOL Champions D
 
-Aplicacion mobile desarollada bajo `clean architecture` junto con `bloc` `cubit` e inyeccion de dependencias con el plugin `get_it`.  
+Aplicación hecha con Flutter para explorar los campeones de League of Legends (PC): su clase, dificultad, estadísticas, historia, habilidades y skins.
 
-En ella se podra ver los campones del juego League of Legends (PC)
-y su informacion tal como posicion, tipo de campeon, skins y habilides.
+[Ver demo en video](https://drive.google.com/file/d/15Dn1JWXPD_3JxRDXjwHIC4ZQ3ZgULAKq/view?usp=sharing)
 
-## Preview
+## Funciones
 
-🔗 [Watch demo](https://drive.google.com/file/d/15Dn1JWXPD_3JxRDXjwHIC4ZQ3ZgULAKq/view?usp=sharing)
+- Lista de campeones con búsqueda por nombre.
+- Filtro por línea: Top, Mid, Bot y Jungle.
+- Detalle de cada campeón con sus habilidades y todas sus skins.
+- Diseño adaptado a teléfonos, tablets y escritorio.
+- Aviso y botón para reintentar cuando no hay conexión.
 
-## Informacion
+## Cómo ejecutarla
 
-Los datos obtenidos por medio de la api son de Riot Games, por lo que la informacion mostrada sera obtenida tal cual los datos se obtengan.
+Requiere Flutter 3.29 o posterior. No hace falta ninguna clave de API.
 
-Las pocisiones de los campones asignadas seran dependiendo de su tipo, para el filtro del tipo de campeon me base en los datos de internet sobre el tipo de campeon que destacada en una posicion.
+```bash
+flutter pub get
+flutter run
+```
 
-## Utilides
+Para revisar el código y correr las pruebas:
 
-- Riot Games [Pagina oficial](https://developer.riotgames.com/docs/lol)
-Ahi indican el paso a paso para poder utilizar la api sin ningun problema en la aplicacion.
-- EndPoints [APIS](https://developer.riotgames.com/apis)  
-En el anterior estan las apis para el consumo de datos.
+```bash
+flutter analyze --no-fatal-infos
+flutter test
+```
 
-- Plugins usados principalmente: [flutter_bloc](https://pub.dev/packages/flutter_bloc), [get_it](https://pub.dev/packages/get_it), [screen_util](https://pub.dev/packages/flutter_screenutil), [go_router](https://pub.dev/packages/go_router), [http](https://pub.dev/packages/http)
+## Datos
 
-Pense en implementar algo mas grande y compacto para traer los detalles de la cuenta del jugador, sus campeones con mayor maestria, ultimas partidas ganadas, rango, etc...
-Para facilitar la visualizacion de datos del jugador y que no sea necesario abrir el juego y esperar todo para ello.
+Los datos y las imágenes vienen de [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon), el servicio público de Riot Games, y se muestran en inglés tal como se reciben.
 
-Pero de momento no lo hare ya que debo admitir que en su momento pense que esto seriviria para `League of Legends PC` como `League of legends Mobile` o bien sea `League of Legends:Wild Rift`
-Pero tarde descubri que a diferencia de pc la api del juego mobile no esta disponible para uso publico.
+- La app consulta la última versión publicada una vez por sesión. Si esa consulta falla, usa la versión fija de `DataDragonConfig.fallbackVersion`.
+- Data Dragon no indica en qué línea juega cada campeón. El filtro es una aproximación: cada línea descarta las clases poco comunes en ella. Las reglas están en `lib/domain/models/lane.dart`.
+- Algunas descripciones de habilidades traen valores sin resolver, como `{{ qdamage }}`, porque Data Dragon los publica así.
 
-> Recuerda que si te interesa mejorar algun proyecto eres bienvenido/a para colaborar, en mi perfil estan mis redes para contactarme.
+## Arquitectura
+
+El código sigue una arquitectura limpia. La capa `domain` no depende de `data` ni de `presentation`.
+
+| Carpeta | Responsabilidad |
+| --- | --- |
+| `lib/domain` | Modelos, contrato del repositorio y casos de uso |
+| `lib/data` | Peticiones HTTP, lectura del JSON e implementación del repositorio |
+| `lib/presentation` | Cubits, páginas y widgets |
+| `lib/app` | Rutas, inyección de dependencias, colores, fuentes y sonido |
+
+Una petición sigue este camino: página, cubit, caso de uso, repositorio y servicio. El repositorio convierte cualquier problema en un `Failure`, y la página decide qué mensaje mostrar.
+
+Cambios habituales:
+
+- **Agregar una línea al filtro:** un valor nuevo en el enum `Lane`. La pestaña aparece sola.
+- **Cambiar la fuente de datos:** otra implementación de `ChampionRepository`, registrada en `lib/app/dependencies/injection.dart`.
+- **Cambiar el idioma de los datos:** `DataDragonConfig.language`.
+
+Paquetes principales: [flutter_bloc](https://pub.dev/packages/flutter_bloc), [get_it](https://pub.dev/packages/get_it), [go_router](https://pub.dev/packages/go_router), [http](https://pub.dev/packages/http), [flutter_screenutil](https://pub.dev/packages/flutter_screenutil) y [audioplayers](https://pub.dev/packages/audioplayers).
+
+## Alcance
+
+La idea inicial incluía los datos de la cuenta del jugador, como maestrías, partidas y rango. Quedó fuera porque la API de League of Legends: Wild Rift no está disponible para uso público.
+
+## Contribuir
+
+Las propuestas y los pull requests son bienvenidos. En mi perfil de GitHub están mis redes para contactarme.
+
+## Aviso
+
+LOL Champions D no está avalada por Riot Games ni refleja las opiniones de Riot Games. League of Legends es una marca de Riot Games, Inc.

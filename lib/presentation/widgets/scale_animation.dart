@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ScaleAnimationWidget extends StatefulWidget {
-  const ScaleAnimationWidget(
-      {
+  const ScaleAnimationWidget({
     super.key,
     required this.widget,
     required this.duration,
@@ -40,9 +39,6 @@ class _ScaleAnimationWidgetState extends State<ScaleAnimationWidget>
 
   @override
   Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: _scaleAnimation,
-      child: widget.widget,
-    );
+    return ScaleTransition(scale: _scaleAnimation, child: widget.widget);
   }
 }

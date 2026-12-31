@@ -1,109 +1,63 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:lol_app/app/utils/responsive.dart';
-import 'package:lol_app/domain/models/breakpoint.dart';
-import 'package:lol_app/domain/models/champions_data_model.dart';
-import 'package:lol_app/presentation/pages/home/widgets/slider/slider_card_content.dart';
-import 'package:lol_app/presentation/pages/home/widgets/slider/slider_empty_state.dart';
+import 'package:lol_app/domain/models/champion_summary.dart';
+import 'package:lol_app/presentation/widgets/responsive_page_controller.dart';
+
+import 'slider_card_content.dart';
+import 'slider_empty_state.dart';
 
 class SliderContent extends StatefulWidget {
-  const SliderContent({super.key, required this.championList});
-  final List<ChampionData> championList;
+  const SliderContent({super.key, required this.champions});
+
+  final List<ChampionSummary> champions;
 
   @override
   State<SliderContent> createState() => _SliderContentState();
 }
 
-class _SliderContentState extends State<SliderContent> {
-  int selectedIndex = 0;
+class _SliderContentState extends State<SliderContent>
+    with ResponsivePageController, AutomaticKeepAliveClientMixin {
+  static const _duration = Duration(milliseconds: 300);
 
+  // Keeps the selected champion when the user changes tab and comes back.
   @override
-  Widget build(BuildContext context) {
-    return widget.championList.isEmpty
-        ? const SliderEmptyState()
-        : _SliderPageView(
-            championList: widget.championList,
-            selectedIndex: selectedIndex,
-            onPageChanged: (val) => setState(() => selectedIndex = val),
-          );
-  }
-}
+  bool get wantKeepAlive => true;
 
-class _SliderPageView extends StatefulWidget {
-  final List<ChampionData> championList;
-  final int selectedIndex;
-  final ValueChanged<int> onPageChanged;
-
-  const _SliderPageView({
-    required this.championList,
-    required this.selectedIndex,
-    required this.onPageChanged,
-  });
-
-  @override
-  State<_SliderPageView> createState() => _SliderPageViewState();
-}
-
-class _SliderPageViewState extends State<_SliderPageView> {
-  late PageController _controller;
-  late BreakpointConfig _config;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = PageController();
-  }
-
-  void _handlePointerSignal(PointerSignalEvent event) {
-    if (event is PointerScrollEvent) {
-      final delta = event.scrollDelta.dy;
-
-      if (delta > 0) {
-        _controller.nextPage(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      } else if (delta < 0) {
-        _controller.previousPage(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
+  void _handlePointerSignal(PointerSignalEvent event, PageController pages) {
+    if (event is! PointerScrollEvent) return;
+    if (event.scrollDelta.dy > 0) {
+      pages.nextPage(duration: _duration, curve: Curves.easeOut);
+    } else if (event.scrollDelta.dy < 0) {
+      pages.previousPage(duration: _duration, curve: Curves.easeOut);
     }
   }
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    super.build(context);
+    if (widget.champions.isEmpty) return const SliderEmptyState();
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        _config = ResponsiveUtils.getConfig(constraints.maxWidth);
-
-        _controller = PageController(viewportFraction: _config.viewport);
+        final config = ResponsiveUtils.getConfig(constraints.maxWidth);
+        final controller = controllerFor(config.viewport);
 
         return Listener(
-          onPointerSignal: _handlePointerSignal,
+          onPointerSignal: (event) => _handlePointerSignal(event, controller),
           child: PageView.builder(
-            controller: _controller,
+            key: ValueKey(config.viewport),
+            controller: controller,
             physics: const BouncingScrollPhysics(),
             padEnds: constraints.maxWidth < 600,
-            itemCount: widget.championList.length,
-            onPageChanged: widget.onPageChanged,
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (context, index) {
-              final champion = widget.championList[index];
-              final scale = widget.selectedIndex == index ? 1.0 : _config.scale;
-              return SliderCard(
-                champion: champion,
-                scale: scale,
-                config: _config,
-              );
-            },
+            itemCount: widget.champions.length,
+            onPageChanged: onPageChanged,
+            itemBuilder:
+                (context, index) => SliderCard(
+                  champion: widget.champions[index],
+                  scale: currentPage == index ? 1 : config.scale,
+                  config: config,
+                ),
           ),
         );
       },

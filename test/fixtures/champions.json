@@ -1,0 +1,196 @@
+{
+ "type": "champion",
+ "format": "standAloneComplex",
+ "version": "16.1.1",
+ "data": {
+  "Aatrox": {
+   "version": "16.1.1",
+   "id": "Aatrox",
+   "key": "0",
+   "name": "Aatrox",
+   "title": "the Darkin Blade",
+   "blurb": "...",
+   "info": {
+    "attack": 8,
+    "defense": 4,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "image": {
+    "full": "Aatrox.png",
+    "sprite": "champion0.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Fighter"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  },
+  "Ahri": {
+   "version": "16.1.1",
+   "id": "Ahri",
+   "key": "1",
+   "name": "Ahri",
+   "title": "the Nine-Tailed Fox",
+   "blurb": "...",
+   "info": {
+    "attack": 3,
+    "defense": 4,
+    "magic": 8,
+    "difficulty": 5
+   },
+   "image": {
+    "full": "Ahri.png",
+    "sprite": "champion0.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Mage",
+    "Assassin"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  },
+  "Ashe": {
+   "version": "16.1.1",
+   "id": "Ashe",
+   "key": "2",
+   "name": "Ashe",
+   "title": "the Frost Archer",
+   "blurb": "...",
+   "info": {
+    "attack": 7,
+    "defense": 3,
+    "magic": 2,
+    "difficulty": 4
+   },
+   "image": {
+    "full": "Ashe.png",
+    "sprite": "champion0.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Marksman",
+    "Support"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  },
+  "AurelionSol": {
+   "version": "16.1.1",
+   "id": "AurelionSol",
+   "key": "3",
+   "name": "Aurelion Sol",
+   "title": "The Star Forger",
+   "blurb": "...",
+   "info": {
+    "attack": 2,
+    "defense": 3,
+    "magic": 8,
+    "difficulty": 7
+   },
+   "image": {
+    "full": "AurelionSol.png",
+    "sprite": "champion0.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Mage"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  },
+  "Leona": {
+   "version": "16.1.1",
+   "id": "Leona",
+   "key": "4",
+   "name": "Leona",
+   "title": "the Radiant Dawn",
+   "blurb": "...",
+   "info": {
+    "attack": 4,
+    "defense": 8,
+    "magic": 3,
+    "difficulty": 4
+   },
+   "image": {
+    "full": "Leona.png",
+    "sprite": "champion2.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Tank",
+    "Support"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  },
+  "Zed": {
+   "version": "16.1.1",
+   "id": "Zed",
+   "key": "5",
+   "name": "Zed",
+   "title": "the Master of Shadows",
+   "blurb": "...",
+   "info": {
+    "attack": 9,
+    "defense": 2,
+    "magic": 1,
+    "difficulty": 7
+   },
+   "image": {
+    "full": "Zed.png",
+    "sprite": "champion9.png",
+    "group": "champion",
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "tags": [
+    "Assassin"
+   ],
+   "partype": "Mana",
+   "stats": {
+    "hp": 650,
+    "armor": 38.5
+   }
+  }
+ }
+}

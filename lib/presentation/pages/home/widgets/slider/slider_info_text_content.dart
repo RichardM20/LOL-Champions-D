@@ -1,53 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/app/utils/font_app.dart';
+import 'package:lol_app/domain/models/champion_summary.dart';
 
 class SliderTextBottomInfo extends StatelessWidget {
-  const SliderTextBottomInfo({
-    super.key,
-    required this.championName,
-    required this.championType,
-  });
+  const SliderTextBottomInfo({super.key, required this.champion});
 
-  final String championName;
-  final String championType;
+  final ChampionSummary champion;
 
   @override
   Widget build(BuildContext context) {
-    final formattedType = _formatChampionType(championType);
+    final tags = champion.tags.map((tag) => tag.name.toUpperCase());
 
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(inherit: false, color: Colors.black),
+      TextSpan(
         children: [
           TextSpan(
-            text: '$championName\n',
-            style: TextStyle(
+            text: '${champion.name}\n',
+            style: const TextStyle(
               fontFamily: FontFamilyApp.bold,
               fontSize: 20,
-              color: Colors.black,
             ),
           ),
           TextSpan(
-            text: formattedType,
-            style: TextStyle(
+            text: tags.join(' - '),
+            style: const TextStyle(
               height: 1.5,
               fontFamily: FontFamilyApp.medium,
               fontSize: 15,
-              color: Colors.black,
             ),
           ),
         ],
       ),
     );
-  }
-
-  String _formatChampionType(String raw) {
-    final regex = RegExp(r'Tag\.([\w]+)');
-    final matches = regex.allMatches(raw);
-
-    if (matches.isNotEmpty) {
-      return matches.map((m) => m.group(1)).join(' - ');
-    }
-
-    return raw.replaceAll(RegExp(r'[\[\]]'), '').replaceAll(',', ' - ').trim();
   }
 }

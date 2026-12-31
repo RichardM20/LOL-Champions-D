@@ -1,49 +1,43 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lol_app/app/utils/difficulty.dart';
 import 'package:lol_app/app/utils/font_app.dart';
-import 'package:lol_app/presentation/blocs/detail/detail_cubit.dart';
-import 'package:lol_app/presentation/widgets/tween_aniamtion.dart';
+import 'package:lol_app/domain/models/champion_detail.dart';
+import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
-class DifficultyTextContent extends StatelessWidget {
-  const DifficultyTextContent({
-    super.key,
-  });
+class ChampionNameContent extends StatelessWidget {
+  const ChampionNameContent({super.key, required this.champion});
+
+  final ChampionDetail champion;
 
   @override
   Widget build(BuildContext context) {
-    final champion = context.read<DetailPageCubit>().state.championDetail;
     return Positioned(
       bottom: 50,
       left: 30,
       child: TweenAnimationWidget(
         direction: AnimationDirection.top,
         duration: const Duration(milliseconds: 350),
-        child: RichText(
-          text: TextSpan(children: [
-            TextSpan(
-              text: "${champion!.name}\n",
-              style: TextStyle(
-                color: Colors.white,
-                height: 3.0,
-                fontSize: 30,
-                fontFamily: FontFamilyApp.bold,
-              ),
-            ),
-            TextSpan(
-              children: List.generate(
-                champion.tags!.length,
-                (index) => TextSpan(
-                  text: "${champion.tags![index]} ",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontFamily: FontFamilyApp.medium,
-                  ),
+        child: Text.rich(
+          style: const TextStyle(inherit: false, color: Colors.white),
+          TextSpan(
+            children: [
+              TextSpan(
+                text: '${champion.name}\n',
+                style: const TextStyle(
+                  height: 3.0,
+                  fontSize: 30,
+                  fontFamily: FontFamilyApp.bold,
                 ),
               ),
-            )
-          ]),
+              TextSpan(
+                text: champion.tags.join(' '),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontFamily: FontFamilyApp.medium,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -51,13 +45,13 @@ class DifficultyTextContent extends StatelessWidget {
 }
 
 class DifficultyIconContent extends StatelessWidget {
-  const DifficultyIconContent({
-    super.key,
-  });
+  const DifficultyIconContent({super.key, required this.rating});
+
+  final int rating;
 
   @override
   Widget build(BuildContext context) {
-    final champion = context.read<DetailPageCubit>().state.championDetail;
+    final difficulty = Difficulty.fromRating(rating);
     return Positioned(
       bottom: 50,
       right: 30,
@@ -67,23 +61,18 @@ class DifficultyIconContent extends StatelessWidget {
         child: Column(
           children: [
             Row(
-              children: List.generate(
-                3,
-                (index) => Container(
-                  height: 5,
-                  margin: const EdgeInsets.only(right: 5),
-                  width: 25,
-                  decoration: BoxDecoration(
-                    color: diffColor(
-                      champion!.info!.difficulty ?? 0,
-                      index,
-                    ),
+              children: [
+                for (var index = 0; index < 3; index++)
+                  Container(
+                    height: 5,
+                    width: 25,
+                    margin: const EdgeInsets.only(right: 5),
+                    color: difficulty.colorOfBar(index),
                   ),
-                ),
-              ),
+              ],
             ),
-            Text(
-              "Difficulty",
+            const Text(
+              'Difficulty',
               style: TextStyle(
                 height: 1.8,
                 color: Colors.white,
@@ -92,9 +81,7 @@ class DifficultyIconContent extends StatelessWidget {
               ),
             ),
             Text(
-              diff(
-                champion!.info!.difficulty ?? 0,
-              ),
+              difficulty.label,
               style: TextStyle(
                 height: 1.3,
                 color: Colors.grey.shade400,

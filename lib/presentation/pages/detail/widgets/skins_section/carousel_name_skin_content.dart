@@ -3,10 +3,7 @@ import 'package:lol_app/app/utils/colors_app.dart';
 import 'package:lol_app/app/utils/font_app.dart';
 
 class CarouselTextSkinNameContent extends StatelessWidget {
-  const CarouselTextSkinNameContent({
-    super.key,
-    required this.skinName,
-  });
+  const CarouselTextSkinNameContent({super.key, required this.skinName});
 
   final String skinName;
 
@@ -21,10 +18,7 @@ class CarouselTextSkinNameContent extends StatelessWidget {
       child: Text(
         skinName,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: FontFamilyApp.regular,
-          fontSize: 15,
-        ),
+        style: const TextStyle(fontFamily: FontFamilyApp.regular, fontSize: 15),
       ),
     );
   }

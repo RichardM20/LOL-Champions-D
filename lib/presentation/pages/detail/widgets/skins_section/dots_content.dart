@@ -1,32 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
-import 'package:lol_app/presentation/blocs/detail/detail_cubit.dart';
-import 'package:lol_app/presentation/blocs/detail/detail_state.dart';
 
 class DotsCarouselSkinContent extends StatelessWidget {
-  const DotsCarouselSkinContent({super.key});
+  const DotsCarouselSkinContent({
+    super.key,
+    required this.currentPage,
+    required this.pageCount,
+  });
+
+  final int currentPage;
+  final int pageCount;
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: SizedBox(
-        width: MediaQuery.of(context).size.width * 0.5,
-        child: BlocBuilder<DetailPageCubit, DetailState>(
-          builder: (context, state) {
-            final skins = state.championDetail?.skins ?? [];
-            final currentIndex = state.indexPage ?? 0;
-
-            return Wrap(
-              alignment: WrapAlignment.center,
-              children: List.generate(
-                skins.length,
-                (index) => _CarouselDot(
-                  isActive: index == currentIndex,
-                ),
-              ),
-            );
-          },
+        width: MediaQuery.sizeOf(context).width * 0.5,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            for (var index = 0; index < pageCount; index++)
+              _CarouselDot(isActive: index == currentPage),
+          ],
         ),
       ),
     );
@@ -47,9 +42,10 @@ class _CarouselDot extends StatelessWidget {
       width: 10,
       margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
       decoration: BoxDecoration(
-        color: isActive
-            ? ColorsApp.secondaryColor
-            : const Color.fromARGB(255, 5, 47, 62),
+        color:
+            isActive
+                ? ColorsApp.secondaryColor
+                : const Color.fromARGB(255, 5, 47, 62),
         borderRadius: BorderRadius.circular(100),
       ),
     );

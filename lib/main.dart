@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lol_app/app/config/router.dart';
 import 'package:lol_app/app/dependencies/injection.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
 
-import 'app/config/router.dart';
-
 void main() {
-  GetIt getIt = GetIt.instance;
-  Injector.init(getIt);
-  runApp(const MyApp());
+  Injector.init(GetIt.instance);
+  runApp(MyApp(router: createRouter()));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.router});
+
+  final GoRouter router;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
           themeMode: ThemeMode.dark,
           theme: ThemeData.dark().copyWith(
             scaffoldBackgroundColor: ColorsApp.primaryColor,
-            appBarTheme: AppBarTheme(
+            appBarTheme: const AppBarTheme(
               backgroundColor: ColorsApp.primaryColor,
             ),
           ),
@@ -35,9 +36,9 @@ class MyApp extends StatelessWidget {
           title: 'LOL Champions D',
           builder: (context, widget) {
             return MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaler: const TextScaler.linear(1.0),
-              ),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.noScaling),
               child: widget!,
             );
           },

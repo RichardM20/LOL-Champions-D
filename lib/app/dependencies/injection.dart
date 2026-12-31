@@ -1,19 +1,28 @@
 import 'package:get_it/get_it.dart';
-import 'package:lol_app/data/datasources/remote/riot_api_service.dart';
-import 'package:lol_app/data/repositories/riot_api_repository_imp.dart';
-import 'package:lol_app/domain/usecases/riot_api_usecase.dart';
+import 'package:http/http.dart' as http;
+import 'package:lol_app/app/utils/sound_player.dart';
+import 'package:lol_app/data/datasources/remote/data_dragon_service.dart';
+import 'package:lol_app/data/repositories/champion_repository_impl.dart';
+import 'package:lol_app/domain/repositories/champion_repository.dart';
+import 'package:lol_app/domain/usecases/get_champion_detail.dart';
+import 'package:lol_app/domain/usecases/get_champions.dart';
 import 'package:lol_app/presentation/blocs/detail/detail_cubit.dart';
-import 'package:lol_app/presentation/blocs/riot/riot_cubit.dart';
+import 'package:lol_app/presentation/blocs/home/home_cubit.dart';
 
-class Injector {
+abstract final class Injector {
   static void init(GetIt getIt) {
-    getIt.registerLazySingleton(() => RiotApiService());
-    getIt.registerLazySingleton(
-        () => RiotApiRepositoryImp(getIt<RiotApiService>()));
-    getIt.registerLazySingleton(
-        () => RiotApiUsecase(getIt<RiotApiRepositoryImp>()));
-
-    getIt.registerFactory(() => HomeCubit(getIt<RiotApiUsecase>()));
-    getIt.registerFactory(() => DetailPageCubit(getIt<RiotApiUsecase>()));
+    getIt
+      ..registerLazySingleton<SoundPlayer>(AssetSoundPlayer.new)
+      ..registerLazySingleton(http.Client.new)
+      ..registerLazySingleton(() => DataDragonService(getIt<http.Client>()))
+      ..registerLazySingleton<ChampionRepository>(
+        () => ChampionRepositoryImpl(getIt<DataDragonService>()),
+      )
+      ..registerLazySingleton(() => GetChampions(getIt<ChampionRepository>()))
+      ..registerLazySingleton(
+        () => GetChampionDetail(getIt<ChampionRepository>()),
+      )
+      ..registerFactory(() => HomeCubit(getIt<GetChampions>()))
+      ..registerFactory(() => DetailCubit(getIt<GetChampionDetail>()));
   }
 }

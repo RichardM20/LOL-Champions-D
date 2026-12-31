@@ -1,9 +1,11 @@
-import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lol_app/app/config/router.dart';
 import 'package:lol_app/app/utils/font_app.dart';
-import 'package:lol_app/app/utils/music.dart';
+import 'package:lol_app/app/utils/sound_player.dart';
 import 'package:lol_app/presentation/widgets/scale_animation.dart';
 
 class SplashPage extends StatefulWidget {
@@ -14,11 +16,23 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  late final Timer _timer;
+
   @override
   void initState() {
-    Music.playBackgroundMusic();
-    checkInternetConnectivity(context);
     super.initState();
+    unawaited(GetIt.instance<SoundPlayer>().playBackgroundMusic());
+    // Without internet the home page shows the error and lets the user retry.
+    _timer = Timer(
+      const Duration(milliseconds: 2000),
+      () => context.go(AppRoutes.home),
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
   }
 
   @override
@@ -31,34 +45,15 @@ class _SplashPageState extends State<SplashPage> {
             widget: Image.asset('assets/img/splash-icon.png'),
             duration: 1000,
           ),
-          ScaleAnimationWidget(
+          const ScaleAnimationWidget(
             widget: Text(
-              "Developed by Rick Dev",
-              style: TextStyle(
-                fontFamily: FontFamilyApp.bold,
-              ),
+              'Developed by Rick Dev',
+              style: TextStyle(fontFamily: FontFamilyApp.bold),
             ),
             duration: 1500,
           ),
         ],
       ),
     );
-  }
-
-  Future<void> checkInternetConnectivity(context) async {
-    try {
-      final result = await InternetAddress.lookup('google.com');
-      if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        Future.delayed(const Duration(milliseconds: 2000), () {
-          GoRouter.of(context).replace('/home-page');
-        });
-      }
-    } on SocketException catch (_) {
-      const ScaffoldMessenger(
-        child: Text("No internet conection"),
-      );
-      await Future.delayed(const Duration(seconds: 1));
-      exit(0);
-    }
   }
 }

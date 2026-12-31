@@ -6,22 +6,16 @@ class SliderEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: RichText(
-        text: TextSpan(
+    return const Center(
+      child: Text.rich(
+        TextSpan(
+          text: 'Data not found',
+          style: TextStyle(fontFamily: FontFamilyApp.bold),
           children: [
             TextSpan(
-              text: "Data not found",
-              style: TextStyle(
-                fontFamily: FontFamilyApp.bold,
-              ),
+              text: ' ):',
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            const TextSpan(
-              text: " ):",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            )
           ],
         ),
       ),
