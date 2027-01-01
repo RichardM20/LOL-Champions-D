@@ -5,7 +5,7 @@ import 'package:lol_app/presentation/widgets/tween_animation.dart';
 import 'search_field_content.dart';
 
 class SearchChampionContent extends StatelessWidget {
-  const SearchChampionContent({super.key, this.height = 120});
+  const SearchChampionContent({super.key, required this.height});
 
   final double height;
 
@@ -27,6 +27,7 @@ class SearchChampionContent extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: CornerButton(
+                  label: 'Search',
                   icon: const Icon(Icons.search),
                   height: 52,
                   decorated: false,

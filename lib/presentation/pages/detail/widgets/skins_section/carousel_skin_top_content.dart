@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
+import 'package:lol_app/presentation/widgets/tap_target.dart';
 
 import '../section_title.dart';
 
@@ -27,6 +28,7 @@ class SkinCarouselTopContent extends StatelessWidget {
           spacing: 24,
           children: [
             _NavigationArrow(
+              label: 'Previous skin',
               icon: Icons.arrow_back_ios_new,
               isEnabled: currentPage > 0,
               onPressed:
@@ -36,6 +38,7 @@ class SkinCarouselTopContent extends StatelessWidget {
                   ),
             ),
             _NavigationArrow(
+              label: 'Next skin',
               icon: Icons.arrow_forward_ios_sharp,
               isEnabled: currentPage < pageCount - 1,
               onPressed:
@@ -53,25 +56,25 @@ class SkinCarouselTopContent extends StatelessWidget {
 
 class _NavigationArrow extends StatelessWidget {
   const _NavigationArrow({
+    required this.label,
     required this.icon,
     required this.isEnabled,
     required this.onPressed,
   });
 
+  final String label;
   final IconData icon;
   final bool isEnabled;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: isEnabled ? onPressed : null,
-        child: Icon(
-          icon,
-          color: isEnabled ? ColorsApp.secondaryColor : Colors.grey,
-        ),
+    return TapTarget(
+      label: label,
+      onTap: isEnabled ? onPressed : null,
+      child: Icon(
+        icon,
+        color: isEnabled ? ColorsApp.secondaryColor : Colors.grey,
       ),
     );
   }

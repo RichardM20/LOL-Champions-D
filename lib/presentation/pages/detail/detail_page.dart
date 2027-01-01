@@ -5,6 +5,7 @@ import 'package:lol_app/presentation/blocs/detail/detail_cubit.dart';
 import 'package:lol_app/presentation/blocs/detail/detail_state.dart';
 import 'package:lol_app/presentation/widgets/error_view.dart';
 import 'package:lol_app/presentation/widgets/loading_widget.dart';
+import 'package:lol_app/presentation/widgets/page_title.dart';
 
 import 'widgets/detail_page_content.dart';
 
@@ -27,8 +28,9 @@ class DetailPage extends StatelessWidget {
                 onAction:
                     () => context.read<DetailCubit>().loadChampion(championId),
               ),
-              DetailLoaded(:final champion) => DetailPageContent(
-                champion: champion,
+              DetailLoaded(:final champion) => PageTitle(
+                title: champion.name,
+                child: DetailPageContent(champion: champion),
               ),
             },
       ),

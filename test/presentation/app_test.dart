@@ -1,15 +1,18 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lol_app/app/config/router.dart';
 import 'package:lol_app/app/dependencies/injection.dart';
 import 'package:lol_app/app/utils/sound_player.dart';
 import 'package:lol_app/main.dart';
+import 'package:lol_app/presentation/pages/home/widgets/icon_appbar_content.dart';
 
 import '../helpers/fakes.dart';
 
@@ -20,7 +23,7 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
-Future<void> pumpApp(
+Future<GoRouter> pumpApp(
   WidgetTester tester, {
   String route = AppRoutes.home,
   Size size = const Size(360, 690),
@@ -34,8 +37,10 @@ Future<void> pumpApp(
   getIt
     ..registerSingleton<SoundPlayer>(SilentSoundPlayer())
     ..registerSingleton<http.Client>(client ?? dataDragonClient());
-  await tester.pumpWidget(MyApp(router: createRouter(initialLocation: route)));
+  final router = createRouter(initialLocation: route);
+  await tester.pumpWidget(MyApp(router: router));
   await settle(tester);
+  return router;
 }
 
 void main() {
@@ -111,6 +116,76 @@ void main() {
     expect(find.text('Choose your champion'), findsOneWidget);
   });
 
+  testWidgets('a shared link opens the champion and can go back', (
+    tester,
+  ) async {
+    final router = await pumpApp(tester, route: '/champions/Aatrox');
+    expect(find.text('Statistics'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back_ios));
+    await settle(tester);
+    expect(find.text('Choose your champion'), findsOneWidget);
+    expect(router.state.uri.path, AppRoutes.home);
+  });
+
+  testWidgets('opening a champion changes the address', (tester) async {
+    final router = await pumpApp(tester);
+    // Anywhere on the card, not only on its button.
+    await tester.tapAt(const Offset(180, 400));
+    await settle(tester);
+    expect(router.state.uri.path, '/champions/Aatrox');
+  });
+
+  testWidgets('the slider moves with the keyboard and Enter opens it', (
+    tester,
+  ) async {
+    final router = await pumpApp(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await settle(tester);
+    expect(find.textContaining('Ahri'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(router.state.uri.path, '/champions/Aatrox');
+  });
+
+  testWidgets('one wheel gesture moves one champion', (tester) async {
+    await pumpApp(tester);
+    final mouse = TestPointer(1, PointerDeviceKind.mouse)
+      ..hover(const Offset(180, 400));
+    for (var i = 0; i < 5; i++) {
+      await tester.sendEventToBinding(mouse.scroll(const Offset(0, 40)));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await settle(tester);
+    expect(find.textContaining('Ahri'), findsOneWidget);
+  });
+
+  testWidgets('the slider can be dragged with the mouse', (tester) async {
+    await pumpApp(tester);
+    await tester.drag(
+      find.byType(PageView).last,
+      const Offset(-250, 0),
+      kind: PointerDeviceKind.mouse,
+    );
+    await settle(tester);
+    expect(find.textContaining('Ahri'), findsOneWidget);
+  });
+
+  testWidgets('wide screens put the story beside the abilities', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      size: const Size(1440, 900),
+      route: AppRoutes.detailOf('Aatrox'),
+    );
+    final abilities = tester.getTopLeft(find.text('Abilities'));
+    final about = tester.getTopLeft(find.text('About'));
+    expect(about.dy, abilities.dy);
+    expect(about.dx, greaterThan(abilities.dx));
+  });
+
   testWidgets('skin arrows move through the skins', (tester) async {
     await pumpApp(tester, route: AppRoutes.detailOf('Aatrox'));
     await tester.ensureVisible(find.byIcon(Icons.arrow_forward_ios_sharp));
@@ -145,7 +220,7 @@ void main() {
   });
 
   testWidgets('unknown champions and routes show a message', (tester) async {
-    await pumpApp(tester, route: AppRoutes.detail);
+    await pumpApp(tester, route: AppRoutes.detailOf('Nobody'));
     expect(find.textContaining('not available'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, route: '/nowhere');
@@ -176,10 +251,18 @@ void main() {
     Size(740, 360),
     Size(1024, 1366),
     Size(1440, 900),
+    Size(2560, 1440),
   ]) {
     testWidgets('fits in ${size.width}x${size.height}', (tester) async {
       await pumpApp(tester, size: size);
       expect(find.textContaining('Aatrox'), findsWidgets);
+      if (size.height > 500) {
+        // The header leaves room for the logo above the title.
+        expect(
+          tester.getSize(find.byType(IconAppbarContent)).height,
+          greaterThan(40),
+        );
+      }
       await tester.pumpWidget(const SizedBox());
       await pumpApp(tester, size: size, route: AppRoutes.detailOf('Aatrox'));
       expect(find.text('Abilities'), findsOneWidget);

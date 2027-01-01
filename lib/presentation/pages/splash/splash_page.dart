@@ -25,7 +25,9 @@ class _SplashPageState extends State<SplashPage> {
     // Without internet the home page shows the error and lets the user retry.
     _timer = Timer(
       const Duration(milliseconds: 2000),
-      () => context.go(AppRoutes.home),
+      // Takes the place of the splash in the history of the browser, so that
+      // going back does not show it again.
+      () => Router.neglect(context, () => context.go(AppRoutes.home)),
     );
   }
 

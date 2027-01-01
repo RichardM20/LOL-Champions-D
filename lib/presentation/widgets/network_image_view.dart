@@ -9,6 +9,8 @@ class NetworkImageView extends StatelessWidget {
     this.placeholderScale = 2,
     this.width = double.infinity,
     this.height,
+    this.fit = BoxFit.cover,
+    this.alignment = Alignment.center,
     this.filterQuality = FilterQuality.medium,
   });
 
@@ -16,6 +18,8 @@ class NetworkImageView extends StatelessWidget {
   final double placeholderScale;
   final double? width;
   final double? height;
+  final BoxFit fit;
+  final Alignment alignment;
   final FilterQuality filterQuality;
 
   @override
@@ -25,7 +29,8 @@ class NetworkImageView extends StatelessWidget {
       placeholderFit: BoxFit.scaleDown,
       placeholderScale: placeholderScale,
       image: imageUrl,
-      fit: BoxFit.cover,
+      fit: fit,
+      alignment: alignment,
       width: width,
       height: height,
       filterQuality: filterQuality,

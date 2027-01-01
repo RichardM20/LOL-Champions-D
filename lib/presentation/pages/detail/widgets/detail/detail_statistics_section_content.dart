@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
 import 'package:lol_app/app/utils/font_app.dart';
 import 'package:lol_app/domain/models/champion_info.dart';
@@ -18,7 +17,7 @@ class StatisticsChampionContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SectionTitle('Statistics'),
-        SizedBox(height: 20.h),
+        const SizedBox(height: 20),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -95,10 +94,7 @@ class StatisticRow extends StatelessWidget {
           child: TweenAnimationWidget(
             direction: AnimationDirection.right,
             duration: const Duration(milliseconds: 350),
-            child: SizedBox(
-              width: 600,
-              child: StatisticBar(color: color, value: value),
-            ),
+            child: StatisticBar(color: color, value: value),
           ),
         ),
       ],

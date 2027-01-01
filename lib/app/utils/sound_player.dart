@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 
 /// Sounds of the app. A sound that cannot be played never stops the app.
 abstract interface class SoundPlayer {
@@ -16,8 +17,11 @@ class AssetSoundPlayer implements SoundPlayer {
   late final AudioPlayer _effects = AudioPlayer();
 
   @override
-  Future<void> playBackgroundMusic() => _guard(
-    () => _music.play(
+  Future<void> playBackgroundMusic() => _guard(() async {
+    // Browsers do not let a page play music before the first tap, so the web
+    // does not download it.
+    if (kIsWeb) return;
+    await _music.play(
       AssetSource('music/zelda_theme.mp3'),
       volume: 0.1,
       ctx: AudioContext(
@@ -27,8 +31,8 @@ class AssetSoundPlayer implements SoundPlayer {
           contentType: AndroidContentType.music,
         ),
       ),
-    ),
-  );
+    );
+  });
 
   @override
   Future<void> playButtonSound() => _guard(() async {

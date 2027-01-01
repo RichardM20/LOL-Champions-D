@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/domain/models/champion_summary.dart';
+import 'package:lol_app/presentation/widgets/custom_button.dart';
 
-import 'slider_button_content.dart';
 import 'slider_info_text_content.dart';
 
 class SliderBottomContent extends StatelessWidget {
-  const SliderBottomContent({super.key, required this.champion});
+  const SliderBottomContent({
+    super.key,
+    required this.champion,
+    required this.onOpen,
+  });
 
   final ChampionSummary champion;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +24,7 @@ class SliderBottomContent extends StatelessWidget {
           Positioned(
             bottom: 0,
             right: 0,
-            child: SliderButtonContent(championId: champion.id),
+            child: CornerButton(label: 'Open ${champion.name}', onTap: onOpen),
           ),
           Positioned(
             top: 22,

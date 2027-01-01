@@ -1,8 +1,14 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lol_app/app/config/router.dart';
+import 'package:lol_app/app/utils/layout.dart';
+import 'package:lol_app/app/utils/sound_player.dart';
+import 'package:lol_app/domain/models/champion_summary.dart';
 import 'package:lol_app/domain/models/lane.dart';
 import 'package:lol_app/presentation/blocs/home/home_cubit.dart';
 import 'package:lol_app/presentation/blocs/home/home_state.dart';
@@ -18,33 +24,27 @@ class HomePageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Phones in landscape have no room for the full header.
-    final compact = MediaQuery.sizeOf(context).height < 500;
+    final layout = HomeLayout.of(MediaQuery.sizeOf(context));
     return DefaultTabController(
       length: Lane.values.length,
       child: Scaffold(
         extendBody: true,
         extendBodyBehindAppBar: true,
         resizeToAvoidBottomInset: false,
-        appBar: _HomeAppBar(compact: compact),
-        body: _HomeBody(compact: compact),
+        appBar: _HomeAppBar(layout: layout),
+        body: _HomeBody(layout: layout),
       ),
     );
   }
 }
 
 class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _HomeAppBar({required this.compact});
+  const _HomeAppBar({required this.layout});
 
-  static const double _contentHeight = 210;
-  static const double _compactContentHeight = 112;
-
-  final bool compact;
+  final HomeLayout layout;
 
   @override
-  Size get preferredSize => Size.fromHeight(
-    compact ? _compactContentHeight : max(_contentHeight, 200.h),
-  );
+  Size get preferredSize => Size.fromHeight(layout.headerHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +55,14 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         preferredSize: preferredSize,
         child: Column(
           children: [
-            if (!compact) const TitleTabbarContent(),
-            SearchChampionContent(height: compact ? 64 : 120),
-            TabBarWidget(tabs: [for (final lane in Lane.values) lane.label]),
+            if (layout.hasTitle) const TitleTabbarContent(),
+            SearchChampionContent(height: layout.searchHeight),
+            TabBarWidget(
+              tabs: [for (final lane in Lane.values) lane.label],
+              centered:
+                  MediaQuery.sizeOf(context).width >=
+                  HomeLayout.centeredTabsFrom,
+            ),
           ],
         ),
       ),
@@ -66,9 +71,14 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _HomeBody extends StatelessWidget {
-  const _HomeBody({required this.compact});
+  const _HomeBody({required this.layout});
 
-  final bool compact;
+  final HomeLayout layout;
+
+  void _open(BuildContext context, ChampionSummary champion) {
+    unawaited(GetIt.instance<SoundPlayer>().playButtonSound());
+    context.go(AppRoutes.detailOf(champion.id));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,16 +90,15 @@ class _HomeBody extends StatelessWidget {
       decoration: BoxDecoration(
         image: DecorationImage(
           image: const AssetImage('assets/img/ashe-v.jpg'),
-          fit: BoxFit.fill,
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, -0.7),
           colorFilter: ColorFilter.mode(
             Colors.black.withValues(alpha: 0.7),
             BlendMode.srcATop,
           ),
         ),
       ),
-      padding: EdgeInsets.only(
-        top: compact ? headerHeight : max(250, headerHeight),
-      ),
+      padding: EdgeInsets.only(top: max(layout.minContentTop, headerHeight)),
       child: BlocBuilder<HomeCubit, HomeState>(
         builder:
             (context, state) => TabBarView(
@@ -100,6 +109,7 @@ class _HomeBody extends StatelessWidget {
                     // A new search starts again from the first champion.
                     key: ValueKey((lane, state.query)),
                     champions: state.championsIn(lane),
+                    onOpen: (champion) => _open(context, champion),
                   ),
               ],
             ),

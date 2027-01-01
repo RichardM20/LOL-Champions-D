@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lol_app/domain/models/champion_detail.dart';
+import 'package:lol_app/presentation/widgets/tap_target.dart';
 import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
 import '../section_title.dart';
@@ -40,7 +41,8 @@ class DetailAbilitiesContent extends StatelessWidget {
               runSpacing: 12,
               children: [
                 for (final spell in spells)
-                  GestureDetector(
+                  TapTarget(
+                    label: spell.name,
                     onTap: () => _showAbility(context, spell),
                     child: TweenAnimationWidget(
                       direction: AnimationDirection.top,

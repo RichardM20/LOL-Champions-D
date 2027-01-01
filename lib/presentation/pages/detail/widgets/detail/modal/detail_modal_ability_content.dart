@@ -1,5 +1,6 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lol_app/app/utils/colors_app.dart';
 import 'package:lol_app/domain/models/champion_detail.dart';
 
@@ -15,7 +16,7 @@ class ModalAbilityContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 320.h,
+      height: min(360, MediaQuery.sizeOf(context).height * 0.6),
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 35),
       decoration: const BoxDecoration(
