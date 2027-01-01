@@ -50,6 +50,10 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       leading: const IconAppbarContent(),
+      leadingWidth:
+          MediaQuery.sizeOf(context).width >= HomeLayout.centeredTabsFrom
+              ? 80
+              : null,
       backgroundColor: Colors.transparent,
       bottom: PreferredSize(
         preferredSize: preferredSize,

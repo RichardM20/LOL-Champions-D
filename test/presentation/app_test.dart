@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/gestures.dart';
@@ -67,6 +68,38 @@ void main() {
     expect(find.text('Choose your champion'), findsOneWidget);
     expect(find.textContaining('Aatrox'), findsOneWidget);
   });
+
+  for (final size in const [
+    Size(320, 568),
+    Size(390, 844),
+    Size(844, 390),
+    Size(1440, 900),
+    Size(2560, 1200),
+  ]) {
+    testWidgets('splash and loading are centered in $size', (tester) async {
+      final center = Offset(size.width / 2, size.height / 2);
+      await pumpApp(tester, route: AppRoutes.splash, size: size);
+      final splash = tester.getRect(find.byType(Image));
+      expect(splash.center.dx, center.dx);
+      expect(splash.width, lessThanOrEqualTo(512));
+      expect(tester.getCenter(find.textContaining('Rick')).dx, center.dx);
+      await tester.pumpWidget(const SizedBox());
+
+      // It never answers, so the page keeps loading.
+      final answer = Completer<http.Response>();
+      await pumpApp(
+        tester,
+        size: size,
+        client: MockClient((_) => answer.future),
+      );
+      final loading = tester.getRect(find.byType(Image));
+      expect(loading.center, center);
+      expect(loading.width, lessThanOrEqualTo(498));
+      // Lets the timeouts of the pending requests run.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 1));
+    });
+  }
 
   testWidgets('search, no results and back to the full list', (tester) async {
     await pumpApp(tester);

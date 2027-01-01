@@ -40,7 +40,8 @@ class DetailTopContent extends StatelessWidget {
           rating: champion.info.difficulty,
         ),
         ChampionNameContent(left: layout.sidePadding - 5, champion: champion),
-        const IconBackContent(),
+        // In line with the name of the champion.
+        IconBackContent(left: layout.sidePadding - 20),
       ],
     );
   }

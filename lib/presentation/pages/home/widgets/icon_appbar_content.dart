@@ -5,6 +5,9 @@ class IconAppbarContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset('assets/img/lol-icon.png', width: 35);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Image.asset('assets/img/lol-icon.png', fit: BoxFit.contain),
+    );
   }
 }
