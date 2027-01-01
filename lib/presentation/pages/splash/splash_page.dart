@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -16,6 +17,8 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  static const double _maxImageSize = 512;
+
   late final Timer _timer;
 
   @override
@@ -39,22 +42,32 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+    // The image fills a phone, and keeps its own size on larger screens.
+    final imageSize = min(
+      _maxImageSize,
+      MediaQuery.sizeOf(context).height * 0.6,
+    );
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ScaleAnimationWidget(
-            widget: Image.asset('assets/img/splash-icon.png'),
-            duration: 1000,
-          ),
-          const ScaleAnimationWidget(
-            widget: Text(
-              'Developed by Rick Dev',
-              style: TextStyle(fontFamily: FontFamilyApp.bold),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ScaleAnimationWidget(
+              widget: Image.asset(
+                'assets/img/splash-icon.png',
+                width: imageSize,
+              ),
+              duration: 1000,
             ),
-            duration: 1500,
-          ),
-        ],
+            const ScaleAnimationWidget(
+              widget: Text(
+                'Developed by Rick Dev',
+                style: TextStyle(fontFamily: FontFamilyApp.bold),
+              ),
+              duration: 1500,
+            ),
+          ],
+        ),
       ),
     );
   }
