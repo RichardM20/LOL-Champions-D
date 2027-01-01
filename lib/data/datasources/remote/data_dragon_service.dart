@@ -33,6 +33,10 @@ class DataDragonService {
 
   String? _latestVersion;
 
+  /// Files already downloaded in this session. Their address includes the data
+  /// version, so they do not go stale.
+  final Map<Uri, Object?> _downloaded = {};
+
   /// Latest published data version, looked up once per session. Falls back to
   /// [DataDragonConfig.fallbackVersion] if the lookup fails.
   Future<String> getVersion() async {
@@ -58,6 +62,7 @@ class DataDragonService {
           as Map<String, dynamic>;
 
   Future<Object?> _getJson(Uri uri) async {
+    if (_downloaded.containsKey(uri)) return _downloaded[uri];
     final http.Response response;
     try {
       response = await _client.get(uri).timeout(timeout);
@@ -67,6 +72,6 @@ class DataDragonService {
     if (response.statusCode != 200) {
       throw HttpStatusException(response.statusCode);
     }
-    return jsonDecode(utf8.decode(response.bodyBytes));
+    return _downloaded[uri] = jsonDecode(utf8.decode(response.bodyBytes));
   }
 }

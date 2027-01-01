@@ -6,13 +6,14 @@ import 'package:lol_app/presentation/pages/splash/splash_page.dart';
 
 abstract final class AppRoutes {
   static const String splash = '/splash';
-  static const String home = '/home-page';
-  static const String detail = '/detail-page';
+  static const String home = '/champions';
 
   static String detailOf(String championId) =>
-      Uri(path: detail, queryParameters: {'id': championId}).toString();
+      '$home/${Uri.encodeComponent(championId)}';
 }
 
+/// On the web, an address that already has a route wins over
+/// [initialLocation], so the link of a champion opens it directly.
 GoRouter createRouter({String initialLocation = AppRoutes.splash}) => GoRouter(
   initialLocation: initialLocation,
   errorBuilder: (context, state) => const NotFoundPage(),
@@ -24,12 +25,15 @@ GoRouter createRouter({String initialLocation = AppRoutes.splash}) => GoRouter(
     GoRoute(
       path: AppRoutes.home,
       builder: (context, state) => const HomePage(),
-    ),
-    GoRoute(
-      path: AppRoutes.detail,
-      builder:
-          (context, state) =>
-              DetailPage(championId: state.uri.queryParameters['id'] ?? ''),
+      routes: [
+        // Inside the list, so that there is always a page to go back to.
+        GoRoute(
+          path: ':id',
+          builder:
+              (context, state) =>
+                  DetailPage(championId: state.pathParameters['id'] ?? ''),
+        ),
+      ],
     ),
   ],
 );

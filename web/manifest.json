@@ -1,12 +1,11 @@
 {
-    "name": "lol_app",
-    "short_name": "lol_app",
+    "name": "LOL Champions D",
+    "short_name": "LOL Champions",
+    "description": "Explore the League of Legends champions: abilities, statistics, story and skins.",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#040A11",
+    "theme_color": "#040A11",
     "prefer_related_applications": false,
     "icons": [
         {

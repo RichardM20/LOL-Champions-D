@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:lol_app/app/utils/layout.dart';
 import 'package:lol_app/domain/models/champion_detail.dart';
 import 'package:lol_app/presentation/widgets/network_image_view.dart';
+import 'package:lol_app/presentation/widgets/tap_target.dart';
 
 import 'carousel_name_skin_content.dart';
 
@@ -9,24 +11,24 @@ class CarouselSkinContent extends StatelessWidget {
     super.key,
     required this.skins,
     required this.pageController,
-    required this.padEnds,
+    required this.layout,
     required this.onPageChanged,
   });
 
   final List<Skin> skins;
   final PageController pageController;
-  final bool padEnds;
+  final CarouselLayout layout;
   final ValueChanged<int> onPageChanged;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 200,
+      height: layout.cardHeight,
       child: PageView.builder(
         physics: const BouncingScrollPhysics(),
         onPageChanged: onPageChanged,
         controller: pageController,
-        padEnds: padEnds,
+        padEnds: layout.isCentered,
         itemCount: skins.length,
         itemBuilder: (context, index) => _SkinCard(skin: skins[index]),
       ),
@@ -51,11 +53,12 @@ class _SkinCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 24),
+      padding: const EdgeInsets.only(right: CarouselLayout.skinGap),
       child: Stack(
         fit: StackFit.expand,
         children: [
-          GestureDetector(
+          TapTarget(
+            label: skin.name,
             onTap: () => _openFullScreen(context),
             child: Hero(
               tag: skin.imageUrl,
@@ -91,13 +94,20 @@ class _FullScreenImageView extends StatelessWidget {
           Center(
             child: Hero(
               tag: imageUrl,
-              child: NetworkImageView(imageUrl: imageUrl),
+              // The whole image, whatever the shape of the screen.
+              child: NetworkImageView(
+                imageUrl: imageUrl,
+                height: double.infinity,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
           SafeArea(
             child: Align(
               alignment: Alignment.topLeft,
               child: IconButton(
+                autofocus: true,
+                tooltip: 'Back',
                 icon: const Icon(Icons.arrow_back, color: Colors.white),
                 onPressed: () => Navigator.pop(context),
               ),

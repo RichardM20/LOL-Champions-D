@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lol_app/app/utils/responsive.dart';
+import 'package:lol_app/app/utils/layout.dart';
 import 'package:lol_app/domain/models/champion_detail.dart';
 import 'package:lol_app/presentation/widgets/responsive_page_controller.dart';
 
@@ -23,8 +22,8 @@ class _DetailSkinSectionState extends State<DetailSkinSection>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final config = ResponsiveUtils.getConfig(constraints.maxWidth);
-        final controller = controllerFor(config.viewport);
+        final layout = CarouselLayout.skins(constraints.maxWidth);
+        final controller = controllerFor(layout.viewportFraction);
         return Column(
           children: [
             SkinCarouselTopContent(
@@ -32,12 +31,12 @@ class _DetailSkinSectionState extends State<DetailSkinSection>
               currentPage: currentPage,
               pageCount: widget.skins.length,
             ),
-            SizedBox(height: 20.h),
+            const SizedBox(height: 20),
             CarouselSkinContent(
-              key: ValueKey(config.viewport),
+              key: ValueKey(layout.viewportFraction),
               skins: widget.skins,
               pageController: controller,
-              padEnds: constraints.maxWidth < 600,
+              layout: layout,
               onPageChanged: onPageChanged,
             ),
             const SizedBox(height: 10),

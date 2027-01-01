@@ -5,7 +5,7 @@ abstract final class DataDragonConfig {
   static const String language = 'en_US';
 
   /// Data version used when the latest one cannot be looked up.
-  static const String fallbackVersion = '13.17.1';
+  static const String fallbackVersion = '16.24.1';
 
   static Uri get versions => Uri.parse('$baseUrl/api/versions.json');
 

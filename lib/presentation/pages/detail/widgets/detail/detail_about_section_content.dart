@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lol_app/app/utils/font_app.dart';
 import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
@@ -16,7 +15,7 @@ class DetailAboutContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SectionTitle('About'),
-        SizedBox(height: 20.h),
+        const SizedBox(height: 20),
         TweenAnimationWidget(
           direction: AnimationDirection.top,
           duration: const Duration(milliseconds: 350),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lol_app/app/utils/layout.dart';
 import 'package:lol_app/domain/models/champion_detail.dart';
 
 import 'detail/detail_abilities_section_content.dart';
@@ -14,24 +15,48 @@ class DetailPageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final layout = DetailLayout(MediaQuery.sizeOf(context));
+    final abilities = DetailAbilitiesContent(spells: champion.spells);
+    final statistics = StatisticsChampionContent(info: champion.info);
+    final about = DetailAboutContent(lore: champion.lore);
+    const divider = Divider(height: 50);
     return Scaffold(
       backgroundColor: Colors.black,
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
-            DetailTopContent(champion: champion),
+            DetailTopContent(champion: champion, layout: layout),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 10),
+              padding: EdgeInsets.symmetric(
+                horizontal: layout.sidePadding,
+                vertical: 10,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DetailAbilitiesContent(spells: champion.spells),
-                  const Divider(height: 50),
-                  StatisticsChampionContent(info: champion.info),
-                  const Divider(height: 50),
-                  DetailAboutContent(lore: champion.lore),
-                  const Divider(height: 50),
+                  if (layout.hasTwoColumns)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 64,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [abilities, divider, statistics],
+                          ),
+                        ),
+                        Expanded(child: about),
+                      ],
+                    )
+                  else ...[
+                    abilities,
+                    divider,
+                    statistics,
+                    divider,
+                    about,
+                  ],
+                  divider,
                   DetailSkinSection(skins: champion.skins),
                   const SizedBox(height: 20),
                 ],

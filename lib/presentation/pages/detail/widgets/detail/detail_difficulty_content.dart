@@ -5,7 +5,13 @@ import 'package:lol_app/domain/models/champion_detail.dart';
 import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
 class ChampionNameContent extends StatelessWidget {
-  const ChampionNameContent({super.key, required this.champion});
+  const ChampionNameContent({
+    super.key,
+    required this.champion,
+    required this.left,
+  });
+
+  final double left;
 
   final ChampionDetail champion;
 
@@ -13,7 +19,7 @@ class ChampionNameContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       bottom: 50,
-      left: 30,
+      left: left,
       child: TweenAnimationWidget(
         direction: AnimationDirection.top,
         duration: const Duration(milliseconds: 350),
@@ -45,7 +51,13 @@ class ChampionNameContent extends StatelessWidget {
 }
 
 class DifficultyIconContent extends StatelessWidget {
-  const DifficultyIconContent({super.key, required this.rating});
+  const DifficultyIconContent({
+    super.key,
+    required this.rating,
+    required this.right,
+  });
+
+  final double right;
 
   final int rating;
 
@@ -54,7 +66,7 @@ class DifficultyIconContent extends StatelessWidget {
     final difficulty = Difficulty.fromRating(rating);
     return Positioned(
       bottom: 50,
-      right: 30,
+      right: right,
       child: TweenAnimationWidget(
         direction: AnimationDirection.top,
         duration: const Duration(milliseconds: 450),

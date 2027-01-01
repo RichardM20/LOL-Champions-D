@@ -3,14 +3,20 @@ import 'package:lol_app/presentation/widgets/network_image_view.dart';
 import 'package:lol_app/presentation/widgets/tween_animation.dart';
 
 import 'package:lol_app/domain/models/champion_detail.dart';
+import 'package:lol_app/app/utils/layout.dart';
 import '../foreground_content.dart';
 import '../icon_back_content.dart';
 import 'detail_difficulty_content.dart';
 
 class DetailTopContent extends StatelessWidget {
-  const DetailTopContent({super.key, required this.champion});
+  const DetailTopContent({
+    super.key,
+    required this.champion,
+    required this.layout,
+  });
 
   final ChampionDetail champion;
+  final DetailLayout layout;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +28,18 @@ class DetailTopContent extends StatelessWidget {
           child: NetworkImageView(
             imageUrl: champion.imageUrl,
             placeholderScale: 5,
-            height: 250,
+            height: layout.headerHeight,
+            // Wide headers crop the art, and the faces are in its upper half.
+            alignment: const Alignment(0, -0.6),
             filterQuality: FilterQuality.high,
           ),
         ),
-        const ForegroundBlackContent(),
-        DifficultyIconContent(rating: champion.info.difficulty),
-        ChampionNameContent(champion: champion),
+        ForegroundBlackContent(height: layout.headerHeight),
+        DifficultyIconContent(
+          right: layout.sidePadding - 5,
+          rating: champion.info.difficulty,
+        ),
+        ChampionNameContent(left: layout.sidePadding - 5, champion: champion),
         const IconBackContent(),
       ],
     );
